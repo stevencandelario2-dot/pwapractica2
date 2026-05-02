@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrusel de Imágenes - Práctica 2</title>
+    <style>
+        /* ================= CSS ================= */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #2c3e50;
+        }
+
+        /* Contenedor principal responsivo */
+        .carousel-container {
+            position: relative;
+            width: 90%;
+            max-width: 800px; /* Se adapta a móviles y pantallas grandes */
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            background-color: #000;
+        }
+
+        .carousel-slide {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            width: 100%;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            flex-shrink: 0;
+            object-fit: cover;
+            aspect-ratio: 16/9; /* Mantiene una buena proporción en las imágenes */
+        }
+
+        /* Estilos de los botones de flecha */
+        .btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            cursor: pointer;
+            padding: 15px 20px;
+            font-size: 24px;
+            border-radius: 50%;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: rgba(0, 0, 0, 0.9);
+        }
+
+        .btn-prev { left: 15px; }
+        .btn-next { right: 15px; }
+
+        /* Ajuste para dispositivos móviles */
+        @media (max-width: 600px) {
+            .btn {
+                padding: 10px 15px;
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= HTML ================= -->
+    <div class="carousel-container">
+        <!-- Pista que contiene las imágenes -->
+        <div class="carousel-slide" id="slide">
+            <!-- Usamos imágenes de prueba, puedes cambiarlas por las tuyas -->
+            <img src="https://picsum.photos/800/450?random=1" alt="Imagen 1">
+            <img src="https://picsum.photos/800/450?random=2" alt="Imagen 2">
+            <img src="https://picsum.photos/800/450?random=3" alt="Imagen 3">
+            <img src="https://picsum.photos/800/450?random=4" alt="Imagen 4">
+        </div>
+
+        <!-- Botones de control -->
+        <button class="btn btn-prev" id="prevBtn">&#10094;</button>
+        <button class="btn btn-next" id="nextBtn">&#10095;</button>
+    </div>
+
+    <!-- ================= JAVASCRIPT ================= -->
+    <script>
+        const slide = document.getElementById('slide');
+        const images = document.querySelectorAll('.carousel-slide img');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        let counter = 0;
+
+        // Función para actualizar la posición del carrusel
+        function updateCarousel() {
+            const size = images[0].clientWidth; // Calcula el ancho actual de la imagen
+            slide.style.transform = `translateX(${-size * counter}px)`;
+        }
+
+        // Evento: Botón Siguiente
+        nextBtn.addEventListener('click', () => {
+            if (counter >= images.length - 1) {
+                counter = 0; // Vuelve al inicio si está en la última
+            } else {
+                counter++;
+            }
+            updateCarousel();
+        });
+
+        // Evento: Botón Anterior
+        prevBtn.addEventListener('click', () => {
+            if (counter <= 0) {
+                counter = images.length - 1; // Va al final si está en la primera
+            } else {
+                counter--;
+            }
+            updateCarousel();
+        });
+
+        // Evento: Recalcular al cambiar el tamaño de la ventana (para mantener responsividad)
+        window.addEventListener('resize', () => {
+            slide.style.transition = 'none'; // Quita la animación un momento para ajustar
+            updateCarousel();
+            setTimeout(() => {
+                slide.style.transition = 'transform 0.5s ease-in-out';
+            }, 10);
+        });
+    </script>
+
+</body>
+</html>
